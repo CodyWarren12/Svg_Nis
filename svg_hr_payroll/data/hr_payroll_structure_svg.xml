@@ -3,6 +3,5 @@
     <record id="hr_payroll_structure_svg_default" model="hr.payroll.structure">
         <field name="name">SVG — Saint Vincent &amp; the Grenadines</field>
         <field name="code">SVG</field>
-        <field name="company_id" ref="base.main_company"/>
     </record>
 </odoo>

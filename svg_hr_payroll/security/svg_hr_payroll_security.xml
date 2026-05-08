@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="svg_paye_bracket_company_rule" model="ir.rule">
+        <field name="name">SVG PAYE bracket: multi-company</field>
+        <field name="model_id" ref="model_svg_paye_bracket"/>
+        <field name="domain_force">[("company_id", "in", company_ids)]</field>
+    </record>
+</odoo>

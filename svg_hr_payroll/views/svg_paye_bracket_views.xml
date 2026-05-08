@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="action_svg_paye_bracket" model="ir.actions.act_window">
+        <field name="name">PAYE bands</field>
+        <field name="res_model">svg.paye.bracket</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p>Create date-effective marginal income-tax bands. Always verify against the official PAYE table.</p>
+        </field>
+    </record>
+
+    <record id="view_svg_paye_bracket_tree" model="ir.ui.view">
+        <field name="name">svg.paye.bracket.tree</field>
+        <field name="model">svg.paye.bracket</field>
+        <field name="arch" type="xml">
+            <tree string="PAYE bands">
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="sequence"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="income_from"/>
+                <field name="income_to"/>
+                <field name="rate"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_svg_paye_bracket_form" model="ir.ui.view">
+        <field name="name">svg.paye.bracket.form</field>
+        <field name="model">svg.paye.bracket</field>
+        <field name="arch" type="xml">
+            <form string="PAYE band">
+                <sheet>
+                    <group>
+                        <field name="company_id"/>
+                        <field name="active"/>
+                        <field name="sequence"/>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                        <field name="income_from"/>
+                        <field name="income_to"/>
+                        <field name="rate"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

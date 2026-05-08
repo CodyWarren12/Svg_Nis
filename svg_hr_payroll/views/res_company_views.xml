@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_company_form_inherit_svg_payroll" model="ir.ui.view">
+        <field name="name">res.company.form.svg.payroll</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="SVG payroll" name="svg_payroll" groups="hr_payroll.group_hr_payroll_manager">
+                    <group>
+                        <group string="NIS (employee)">
+                            <field name="svg_nis_employee_rate"/>
+                            <field name="svg_nis_weekly_ceiling"/>
+                            <field name="svg_nis_base_rule_codes"/>
+                        </group>
+                        <group string="PAYE withholding">
+                            <field name="svg_paye_taxable_rule_codes"/>
+                            <field name="svg_paye_subtract_nis_from_taxable"/>
+                            <field name="svg_paye_personal_allowance_annual"/>
+                            <field name="svg_paye_pay_periods_per_year"/>
+                        </group>
+                    </group>
+                    <group string="Guidance">
+                        <field name="svg_payroll_note" nolabel="1" colspan="2"/>
+                    </group>
+                    <field name="svg_paye_bracket_ids" nolabel="1" colspan="2">
+                        <tree editable="bottom" string="PAYE bands">
+                            <field name="sequence"/>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                            <field name="income_from"/>
+                            <field name="income_to"/>
+                            <field name="rate"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

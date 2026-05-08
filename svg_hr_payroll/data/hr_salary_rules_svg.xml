@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="salary_rule_svg_nis" model="hr.salary.rule">
+        <field name="name">SVG — Employee NIS</field>
+        <field name="code">SVG_NIS</field>
+        <field name="sequence">200</field>
+        <field name="struct_id" ref="hr_payroll_structure_svg_default"/>
+        <field name="category_id" ref="svg_salary_rule_category_statutory"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="appears_on_payslip">True</field>
+        <field name="active">True</field>
+        <field name="amount_python_compute"><![CDATA[
+# Deduction: negative line total on payslip (matches common Payroll localisations)
+result = -env["svg.payroll.engine"].sudo().nis_employee_amount(payslip)
+]]></field>
+    </record>
+
+    <record id="salary_rule_svg_paye" model="hr.salary.rule">
+        <field name="name">SVG — PAYE withholding</field>
+        <field name="code">SVG_PAYE</field>
+        <field name="sequence">210</field>
+        <field name="struct_id" ref="hr_payroll_structure_svg_default"/>
+        <field name="category_id" ref="svg_salary_rule_category_statutory"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="appears_on_payslip">True</field>
+        <field name="active">True</field>
+        <field name="amount_python_compute"><![CDATA[
+result = -env["svg.payroll.engine"].sudo().paye_employee_amount(payslip)
+]]></field>
+    </record>
+</odoo>

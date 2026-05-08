@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo noupdate="1">
+    <!-- Starter PAYE schedule: VERIFY against Ministry of Finance before production
+         https://finance.gov.vc/finance/index.php/paye-tax-table
+         Illustrative marginal bands (annual taxable income, XCD). Personal allowance is
+         often embedded in the zero-rated first band—leave svg_paye_personal_allowance_annual
+         at 0 unless your advisor advises otherwise. -->
+    <record id="svg_paye_band_01" model="svg.paye.bracket">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="sequence">10</field>
+        <field name="date_from">2024-01-01</field>
+        <field name="date_to" eval="False"/>
+        <field name="income_from">0.00</field>
+        <field name="income_to">22000.00</field>
+        <field name="rate">0.0</field>
+    </record>
+    <record id="svg_paye_band_02" model="svg.paye.bracket">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="sequence">20</field>
+        <field name="date_from">2024-01-01</field>
+        <field name="date_to" eval="False"/>
+        <field name="income_from">22000.00</field>
+        <field name="income_to">32000.00</field>
+        <field name="rate">10.0</field>
+    </record>
+    <record id="svg_paye_band_03" model="svg.paye.bracket">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="sequence">30</field>
+        <field name="date_from">2024-01-01</field>
+        <field name="date_to" eval="False"/>
+        <field name="income_from">32000.00</field>
+        <field name="income_to">42000.00</field>
+        <field name="rate">20.0</field>
+    </record>
+    <record id="svg_paye_band_04" model="svg.paye.bracket">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="sequence">40</field>
+        <field name="date_from">2024-01-01</field>
+        <field name="date_to" eval="False"/>
+        <field name="income_from">42000.00</field>
+        <field name="income_to">62000.00</field>
+        <field name="rate">30.0</field>
+    </record>
+    <record id="svg_paye_band_05" model="svg.paye.bracket">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="sequence">50</field>
+        <field name="date_from">2024-01-01</field>
+        <field name="date_to" eval="False"/>
+        <field name="income_from">62000.00</field>
+        <field name="income_to" eval="False"/>
+        <field name="rate">32.5</field>
+    </record>
+</odoo>

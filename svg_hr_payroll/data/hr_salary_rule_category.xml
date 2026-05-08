@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="svg_salary_rule_category_statutory" model="hr.salary.rule.category">
+        <field name="name">SVG Statutory</field>
+        <field name="code">SVGSTAT</field>
+    </record>
+</odoo>
